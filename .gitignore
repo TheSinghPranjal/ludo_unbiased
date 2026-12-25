@@ -51,6 +51,7 @@ key.properties
 **/key.properties
 android/key.properties
 android/upload-keystore.jks
+android/app/keystore/
 *.p12
 *.pem
 .env
