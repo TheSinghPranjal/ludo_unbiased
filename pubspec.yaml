@@ -2,7 +2,7 @@ name: ludo_unbiased
 description: "Ludo Unbiased: four-player Ludo with local, AI and LAN multiplayer."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.11.3
