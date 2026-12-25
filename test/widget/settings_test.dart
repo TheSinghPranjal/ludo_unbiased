@@ -17,7 +17,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Appearance'), findsOneWidget);
     expect(find.text('Language'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byKey(const Key('settingsBack')));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('openHowToPlay')));
@@ -34,9 +34,9 @@ void main() {
     await tester.tap(find.byKey(const Key('lang_hi')));
     await tester.pumpAndSettle();
     expect(container.read(settingsProvider).languageCode, 'hi');
-    expect(find.text('सेटिंग्स'), findsOneWidget);
-    // pageBack() finds the button by its English tooltip.
-    await tester.tap(find.byType(BackButton));
+    // The outlined title draws its text twice (outline, then fill).
+    expect(find.text('सेटिंग्स'), findsNWidgets(2));
+    await tester.tap(find.byKey(const Key('settingsBack')));
     await tester.pumpAndSettle();
     expect(find.text('नया खेल'), findsOneWidget);
   });
@@ -94,6 +94,27 @@ void main() {
     expect(line(lookupAppLocalizations(const Locale('en'))), contains('4'));
     final hi = lookupAppLocalizations(const Locale('hi'));
     expect(line(hi), contains('का 4 आया'));
+  });
+
+  test('finishing announces the place and who plays next', () {
+    final base = newGame();
+    final state = base.copyWith(
+      players: [
+        for (final p in base.players)
+          p.color == PlayerColor.red ? p.copyWith(finishedRank: 1) : p,
+      ],
+    );
+    final en = lookupAppLocalizations(const Locale('en'));
+    final line = statusFor([
+      const GameEvent.playerFinished(color: PlayerColor.red, rank: 1),
+      const GameEvent.turnPassed(
+        from: PlayerColor.red,
+        to: PlayerColor.blue,
+        reason: TurnPassReason.playerFinished,
+      ),
+    ], state)!(en);
+    expect(line, contains('finished 1st!'));
+    expect(line, endsWith(turnStatus(PlayerColor.blue, state)(en)));
   });
 
   test('every language has every string', () {

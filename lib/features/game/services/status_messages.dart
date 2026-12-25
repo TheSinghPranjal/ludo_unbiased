@@ -55,6 +55,14 @@ StatusLine? _lineFor(GameEvent e, GameState state) {
         n(l, from),
         turnLine(l, n(l, to)),
       ),
+      // Say who finished as well as who is next: the game goes on until one
+      // player is left.
+      TurnPassReason.playerFinished => (l) {
+        final rank = state.playerOf(from)?.finishedRank;
+        final next = turnLine(l, n(l, to));
+        if (rank == null) return next;
+        return '${l.statusFinished(n(l, from), l.rankOrdinal('$rank'))} $next';
+      },
       _ => (l) => turnLine(l, n(l, to)),
     },
     PlayerRemoved(:final color) => (l) => l.statusLeft(n(l, color)),

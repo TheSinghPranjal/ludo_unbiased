@@ -76,7 +76,7 @@
   "htpTitle4": "Ganhe jogadas extras",
   "htpBody4": "Tirar 6, capturar ou levar uma peça para casa dá outra jogada. Três 6 seguidos perdem a vez.",
   "htpTitle5": "Leve as quatro para casa",
-  "htpBody5": "Suba sua coluna com o número exato. Vence quem levar primeiro as quatro peças para casa.",
+  "htpBody5": "Suba sua coluna com o número exato. Vence quem levar primeiro as quatro peças para casa. Os outros continuam até restar só um, que fica em último.",
   "htpProgress": "Cartão {current} de {total}",
   "back": "Voltar",
   "next": "Próximo",

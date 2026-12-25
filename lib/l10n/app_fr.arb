@@ -76,7 +76,7 @@
   "htpTitle4": "Gagnez des lancers bonus",
   "htpBody4": "Faire 6, capturer ou ramener un pion vous donne un autre lancer. Trois 6 de suite font perdre le tour.",
   "htpTitle5": "Ramenez les quatre",
-  "htpBody5": "Montez votre colonne avec le nombre exact. Le premier à ramener ses quatre pions gagne.",
+  "htpBody5": "Montez votre colonne avec le nombre exact. Le premier à ramener ses quatre pions gagne. Les autres continuent jusqu’à ce qu’il n’en reste qu’un, qui termine dernier.",
   "htpProgress": "Carte {current} sur {total}",
   "back": "Retour",
   "next": "Suivant",

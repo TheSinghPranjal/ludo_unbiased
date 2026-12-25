@@ -76,7 +76,7 @@
   "htpTitle4": "Gana tiradas extra",
   "htpBody4": "Sacar un 6, capturar o llevar una ficha a casa te da otra tirada. Tres 6 seguidos pierden el turno.",
   "htpTitle5": "Lleva las cuatro a casa",
-  "htpBody5": "Sube por tu columna con el número exacto. Gana quien lleve primero sus cuatro fichas a casa.",
+  "htpBody5": "Sube por tu columna con el número exacto. Gana quien lleve primero sus cuatro fichas a casa. Los demás siguen jugando hasta que solo quede uno, que será el último.",
   "htpProgress": "Tarjeta {current} de {total}",
   "back": "Atrás",
   "next": "Siguiente",

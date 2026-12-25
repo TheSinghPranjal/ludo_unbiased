@@ -102,7 +102,7 @@
   "htpTitle4": "Earn extra rolls",
   "htpBody4": "Rolling a 6, capturing or bringing a token home gives you another roll. Three 6s in a row lose the turn.",
   "htpTitle5": "Bring all four home",
-  "htpBody5": "Walk up your home column with an exact roll. The first player with all four tokens home wins.",
+  "htpBody5": "Walk up your home column with an exact roll. The first player with all four tokens home wins. The rest play on until only one is left, who comes last.",
   "htpProgress": "Card {current} of {total}",
   "@htpProgress": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
   "back": "Back",

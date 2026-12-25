@@ -288,15 +288,12 @@ class _GameViewState extends ConsumerState<_GameView> {
           body: Stack(
             children: [
               Positioned.fill(child: GameBackdrop(colors: scene)),
+              // No width cap: on tablets the board grows to fill the
+              // screen (it is sized by min(width, height) in _layout).
               SafeArea(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 560),
-                    child: ValueListenableBuilder<GameState>(
-                      valueListenable: c.state,
-                      builder: (context, s, _) => _layout(s),
-                    ),
-                  ),
+                child: ValueListenableBuilder<GameState>(
+                  valueListenable: c.state,
+                  builder: (context, s, _) => _layout(s),
                 ),
               ),
             ],

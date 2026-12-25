@@ -563,7 +563,7 @@ abstract class AppLocalizations {
   /// No description provided for @htpBody5.
   ///
   /// In en, this message translates to:
-  /// **'Walk up your home column with an exact roll. The first player with all four tokens home wins.'**
+  /// **'Walk up your home column with an exact roll. The first player with all four tokens home wins. The rest play on until only one is left, who comes last.'**
   String get htpBody5;
 
   /// No description provided for @htpProgress.

@@ -469,7 +469,17 @@ class SeatPill extends StatelessWidget {
             ),
             Text(' · ${p.stats.tokensHome}/4', style: style),
             const SizedBox(width: 4),
-            const CoinStack(size: 18),
+            // Finished players show their place while the others play on.
+            if (p.finishedRank case final rank?)
+              Image.asset(
+                'assets/images/cards/card_rank_$rank.png',
+                key: Key('rank_${p.color.name}'),
+                width: 20,
+                height: 20,
+                semanticLabel: context.l10n.rankOrdinal('$rank'),
+              )
+            else
+              const CoinStack(size: 18),
           ],
         ),
       ),
@@ -763,7 +773,7 @@ class _RollButtonState extends State<RollButton>
 }
 
 /// The stage under the board: the last roll's dice in a burst of light,
-/// flanked by the four pawns and stacks of coins.
+/// flanked by stacks of coins. (The backdrop art supplies the pawns.)
 class DiceStage extends StatelessWidget {
   /// Creates the stage.
   const DiceStage({required this.face, super.key});
@@ -782,14 +792,6 @@ class DiceStage extends StatelessWidget {
         builder: (context, box) {
           final h = min<double>(box.maxHeight, 120);
           final dice = h * 1.05;
-          final pawn = h * .95;
-          // The pawn art is narrow within its square: crop the sides.
-          Widget token(PlayerColor c) => Image.asset(
-            'assets/images/tokens/token_${c.name}_idle_$mode.png',
-            width: pawn * .62,
-            height: pawn,
-            fit: BoxFit.cover,
-          );
           return Center(
             child: SizedBox(
               height: h,
@@ -798,8 +800,6 @@ class DiceStage extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    token(PlayerColor.red),
-                    token(PlayerColor.blue),
                     CoinStack(size: h * .36),
                     SizedBox(width: h * .08),
                     SizedBox(
@@ -842,8 +842,6 @@ class DiceStage extends StatelessWidget {
                     ),
                     SizedBox(width: h * .08),
                     CoinStack(size: h * .36),
-                    token(PlayerColor.green),
-                    token(PlayerColor.yellow),
                   ],
                 ),
               ),

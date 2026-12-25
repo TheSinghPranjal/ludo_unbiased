@@ -283,7 +283,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get htpBody5 =>
-      'अपने घर वाले रास्ते पर ठीक अंक से चढ़ें। जिसकी चारों गोटियाँ पहले घर पहुँचें, वह जीतता है।';
+      'अपने घर वाले रास्ते पर ठीक अंक से चढ़ें। जिसकी चारों गोटियाँ पहले घर पहुँचें, वह जीतता है। बाकी खिलाड़ी तब तक खेलते हैं जब तक एक ही न बचे, जो आखिरी रहता है।';
 
   @override
   String htpProgress(int current, int total) {

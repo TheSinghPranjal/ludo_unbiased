@@ -283,7 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get htpBody5 =>
-      'Walk up your home column with an exact roll. The first player with all four tokens home wins.';
+      'Walk up your home column with an exact roll. The first player with all four tokens home wins. The rest play on until only one is left, who comes last.';
 
   @override
   String htpProgress(int current, int total) {

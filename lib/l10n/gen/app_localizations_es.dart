@@ -283,7 +283,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get htpBody5 =>
-      'Sube por tu columna con el número exacto. Gana quien lleve primero sus cuatro fichas a casa.';
+      'Sube por tu columna con el número exacto. Gana quien lleve primero sus cuatro fichas a casa. Los demás siguen jugando hasta que solo quede uno, que será el último.';
 
   @override
   String htpProgress(int current, int total) {
